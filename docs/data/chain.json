@@ -1,16 +1,16 @@
 {
   "network": "base-fork",
   "chainId": 8453,
-  "forkBlock": 68555201,
-  "blockTimestamp": 1796901415,
+  "forkBlock": 68555963,
+  "blockTimestamp": 1796901568,
   "contracts": {
     "vault": "0x4113be00326c5d1735a1f197636f6408c89550df",
     "usdc": "0x4500d4fb4eb8d0a1984570906affc63c21af5e09",
     "oracle": "0x7b480a7ee7bbff009d5a265e112fa182793bfa65"
   },
   "anchor": {
-    "txHash": "0x592fca9694b0d81c149c9d4e069d88a894e1bcbea04af1cd47b258b8a33fffb7",
-    "block": 68555201,
+    "txHash": "0xdabac2a908db4b4f891df7c64e18714b52b443aa3b3fdd34396397977c9ba0ff",
+    "block": 68555963,
     "gasUsed": 432872,
     "status": 1,
     "rationaleHash": "0x10c9dbd5b7a9d24a31736674a708f546a29657e7b8aee4728d8443d76fb17317",

@@ -56,7 +56,7 @@ contracts/src/
   ExecutionPool.sol      testnet settlement desk: oracle price ± 30 bps fee
   SyntheticEquity.sol    ERC-20 tracker, no shareholder rights of any kind
 contracts/test/          12 Foundry tests covering every guardrail
-web/                     the dashboard (static, no backend, hashes in the browser)
+docs/                    the dashboard (static, no backend, hashes in the browser)
 ```
 
 A rebalance is one call:
@@ -81,7 +81,7 @@ cd agent && python3 mandate_agent.py  # writes data/decision.json + its hash
 python3 replay.py                     # twelve-month replay vs SPY
 
 # app
-cd web && python3 -m http.server 8099 # http://127.0.0.1:8099
+cd docs && python3 -m http.server 8099 # http://127.0.0.1:8099
 ```
 
 Deploying to Base Sepolia uses the same script with `--rpc-url $SEPOLIA_RPC` and a

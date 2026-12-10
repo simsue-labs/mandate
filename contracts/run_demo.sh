@@ -57,11 +57,11 @@ chain = {
     ),
     "explorer": "https://basescan.org/tx/",
 }
-os.makedirs('../web/data', exist_ok=True)
-json.dump(chain, open('../web/data/chain.json', 'w'), indent=2)
+os.makedirs('../docs/data', exist_ok=True)
+json.dump(chain, open('../docs/data/chain.json', 'w'), indent=2)
 print(json.dumps(chain, indent=2))
 PY
 
-VAULT=$(python3 -c "import json;print(json.load(open('../web/data/chain.json'))['contracts']['vault'])")
+VAULT=$(python3 -c "import json;print(json.load(open('../docs/data/chain.json'))['contracts']['vault'])")
 echo "nav: $(cast call "$VAULT" "navUsdc()(uint256)" --rpc-url http://127.0.0.1:8545)"
 echo "weights: $(cast call "$VAULT" "weightsBps()(address[],uint256[],uint256)" --rpc-url http://127.0.0.1:8545 | head -c 300)"
