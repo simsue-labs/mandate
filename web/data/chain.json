@@ -1,0 +1,33 @@
+{
+  "network": "base-fork",
+  "chainId": 8453,
+  "forkBlock": 68555201,
+  "blockTimestamp": 1796901415,
+  "contracts": {
+    "vault": "0x4113be00326c5d1735a1f197636f6408c89550df",
+    "usdc": "0x4500d4fb4eb8d0a1984570906affc63c21af5e09",
+    "oracle": "0x7b480a7ee7bbff009d5a265e112fa182793bfa65"
+  },
+  "anchor": {
+    "txHash": "0x592fca9694b0d81c149c9d4e069d88a894e1bcbea04af1cd47b258b8a33fffb7",
+    "block": 68555201,
+    "gasUsed": 432872,
+    "status": 1,
+    "rationaleHash": "0x10c9dbd5b7a9d24a31736674a708f546a29657e7b8aee4728d8443d76fb17317",
+    "uri": "https://simsue-labs.github.io/mandate/data/decision.json",
+    "logs": 17
+  },
+  "syntheticEquities": [
+    "0x0366d174acee471143eddf1b04cb73174123887d",
+    "0x14b92e7fe5f1a57dfc3bdac2724323fa0e0b66bf",
+    "0x2c039ee702d1c023804be07e3ee8acbab3ef46fb",
+    "0x426b43172f34949fd0e9107c1f44aeb3dab5719e",
+    "0x59aede2bc5ccd5d1f8e97b243a4c3bb0320d726b",
+    "0x7c69275c89925212150f15b1da9426ad1650dcde",
+    "0x7f73531fb937d1e0207b53417bc69e6f2d1db21e",
+    "0xab1b4f6b2ec2790a8a9785dafddb5eb5ec8068b6",
+    "0xcaf744efeae9268b20bc8f162bf3e2b0a9ee8e11",
+    "0xe7e115f85e63baa033e4bea0819290fb55b5e307"
+  ],
+  "explorer": "https://basescan.org/tx/"
+}

@@ -1,0 +1,8 @@
+contracts/lib/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+contracts/config/anchor.env
+web/shots/
+__pycache__/
+*.pyc

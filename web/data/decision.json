@@ -1,0 +1,113 @@
+{
+  "asOf": "2026-12-09",
+  "universe": [
+    "AAPL",
+    "MSFT",
+    "NVDA",
+    "AMZN",
+    "GOOGL",
+    "META",
+    "TSLA",
+    "JPM",
+    "XOM",
+    "COST"
+  ],
+  "signals": {
+    "AAPL": {
+      "close": 352.269989,
+      "mom_3m": 0.078697,
+      "vol_20d": 0.162897,
+      "trend": 1,
+      "score": 0.483108
+    },
+    "MSFT": {
+      "close": 457.890015,
+      "mom_3m": -0.070161,
+      "vol_20d": 0.324255,
+      "trend": 0.5,
+      "score": -0.151463
+    },
+    "NVDA": {
+      "close": 132.820007,
+      "mom_3m": -0.391738,
+      "vol_20d": 1.397073,
+      "trend": 0,
+      "score": -0.11216
+    },
+    "AMZN": {
+      "close": 257.549988,
+      "mom_3m": 0.02247,
+      "vol_20d": 0.392051,
+      "trend": 1,
+      "score": 0.057314
+    },
+    "GOOGL": {
+      "close": 282.540009,
+      "mom_3m": -0.150511,
+      "vol_20d": 0.472682,
+      "trend": 0,
+      "score": -0.127368
+    },
+    "META": {
+      "close": 651.169983,
+      "mom_3m": 0.010537,
+      "vol_20d": 0.476109,
+      "trend": 0.5,
+      "score": 0.015492
+    },
+    "TSLA": {
+      "close": 349.019989,
+      "mom_3m": -0.039993,
+      "vol_20d": 0.739087,
+      "trend": 0,
+      "score": -0.021645
+    },
+    "JPM": {
+      "close": 312.690002,
+      "mom_3m": -0.115596,
+      "vol_20d": 0.219812,
+      "trend": 0,
+      "score": -0.210353
+    },
+    "XOM": {
+      "close": 163.309998,
+      "mom_3m": -0.01162,
+      "vol_20d": 0.219801,
+      "trend": 0.5,
+      "score": -0.037007
+    },
+    "COST": {
+      "close": 1081.25,
+      "mom_3m": 0.19822,
+      "vol_20d": 0.135945,
+      "trend": 1,
+      "score": 1.458086
+    }
+  },
+  "ranking": [
+    "COST",
+    "AAPL",
+    "AMZN",
+    "META",
+    "TSLA",
+    "XOM",
+    "NVDA",
+    "GOOGL",
+    "MSFT",
+    "JPM"
+  ],
+  "targetWeights": {
+    "COST": 0.3,
+    "AAPL": 0.3,
+    "AMZN": 0.1591,
+    "META": 0.1409
+  },
+  "constraints": {
+    "maxWeightPerName": 0.3,
+    "cashFloor": 0.1,
+    "topN": 4,
+    "turnoverCapPerDay": 0.25
+  },
+  "rationale": "As of 2026-12-09 the agent holds 4 names at 90% invested and 10% cash. Names are ranked by risk-adjusted 3-month momentum with trend damping; size is inverse to 20-day volatility, capped at 30% a name with a 10% cash floor. Selected: COST: 3-month +19.8%, 20-day vol 14% annualised, uptrend intact; AAPL: 3-month +7.9%, 20-day vol 16% annualised, uptrend intact; AMZN: 3-month +2.2%, 20-day vol 39% annualised, uptrend intact; META: 3-month +1.1%, 20-day vol 48% annualised, above the 200-day. Benchmark for comparison: SPY.",
+  "skipped": []
+}

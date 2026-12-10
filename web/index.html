@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mandate — an auditable equity agent on Base</title>
+<meta name="description" content="An autonomous agent that rebalances tokenized equities under an on-chain mandate, and anchors the reasoning behind every trade." />
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark">M</div>
+    <div>
+      <div class="name">MANDATE</div>
+      <div class="tag">an auditable equity agent on Base</div>
+    </div>
+  </div>
+  <div class="network" id="network">
+    <span class="dot" id="dot"></span>
+    <span id="netlabel">Base</span>
+    <span class="mono muted" id="blockno">—</span>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-view="overview">Overview</button>
+  <button class="tab" data-view="decision">Decision</button>
+  <button class="tab" data-view="audit">Audit</button>
+  <button class="tab" data-view="record">Record</button>
+  <button class="tab" data-view="mandate">Mandate</button>
+</nav>
+
+<main>
+  <!-- OVERVIEW -->
+  <section class="view active" id="view-overview">
+    <div class="hero">
+      <div>
+        <div class="label">Book value</div>
+        <div class="big mono" id="nav">—</div>
+        <div class="sub" id="navsub">—</div>
+      </div>
+      <div class="hero-right">
+        <div class="label">Last anchored decision</div>
+        <div class="anchorbadge" id="anchorBadge">—</div>
+        <div class="mono small" id="anchorMeta">—</div>
+      </div>
+    </div>
+
+    <div class="grid two">
+      <div class="card">
+        <div class="cardhead"><h2>Allocation</h2><span class="mono small muted" id="allocAsOf"></span></div>
+        <div id="allocBars" class="bars"></div>
+      </div>
+      <div class="card">
+        <div class="cardhead"><h2>Why these names</h2><span class="pill">ranked by risk-adjusted momentum</span></div>
+        <ol class="ranked" id="rankedList"></ol>
+      </div>
+    </div>
+
+    <div class="card strip">
+      <div class="stripitem"><div class="label">Rationale hash</div><div class="mono small" id="stripHash">—</div></div>
+      <div class="stripitem"><div class="label">Anchor transaction</div><div class="mono small" id="stripTx">—</div></div>
+      <div class="stripitem"><div class="label">Guardrail checks</div><div class="mono small ok">12 / 12 passing</div></div>
+    </div>
+  </section>
+
+  <!-- DECISION -->
+  <section class="view" id="view-decision">
+    <div class="card">
+      <div class="cardhead"><h2>The agent's reasoning</h2><span class="mono small muted" id="decAsOf"></span></div>
+      <p class="rationale" id="rationale"></p>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <div class="cardhead"><h2>Signals</h2><span class="pill">as of close</span></div>
+        <table class="tbl" id="signalTable">
+          <thead><tr><th>Ticker</th><th class="r">Close</th><th class="r">3M</th><th class="r">Vol</th><th class="r">Trend</th><th class="r">Score</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="cardhead"><h2>Target book</h2><span class="pill" id="investedPill">—</span></div>
+        <table class="tbl" id="targetTable">
+          <thead><tr><th>Ticker</th><th class="r">Weight</th><th class="r">USDC</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="hint" id="constraints"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIT -->
+  <section class="view" id="view-audit">
+    <div class="card">
+      <div class="cardhead"><h2>Check the reasoning, not the promise</h2></div>
+      <p class="lede">
+        The agent publishes a decision file. The vault stores only its <span class="mono">keccak256</span>.
+        Below, this page rebuilds the canonical bytes of the file you can download, hashes them in your
+        browser, and compares that against the hash in the on-chain decision event.
+      </p>
+      <div class="audit-steps">
+        <div class="step"><div class="stepn">1</div><div><div class="stept">Fetch</div><div class="mono small" id="auditFetch">—</div></div></div>
+        <div class="step"><div class="stepn">2</div><div><div class="stept">Canonicalise + keccak256 in the browser</div><div class="mono small" id="auditHash">—</div></div></div>
+        <div class="step"><div class="stepn">3</div><div><div class="stept">Compare with the chain</div><div class="mono small" id="auditChain">—</div></div></div>
+      </div>
+      <div class="verdict" id="verdict">running…</div>
+    </div>
+    <div class="grid two">
+      <div class="card"><div class="cardhead"><h2>On-chain anchor</h2></div><div class="kv" id="anchorKv"></div></div>
+      <div class="card"><div class="cardhead"><h2>Contract calls the agent can make</h2></div><div class="kv">
+        <div><span>execute(trades, hash, uri)</span><span class="mono small muted">inside the mandate only</span></div>
+        <div><span>nothing else</span><span class="mono small muted">no withdraw, no approvals, no owner calls</span></div>
+      </div></div>
+    </div>
+    <div class="card"><div class="cardhead"><h2>Canonical bytes</h2><span class="pill" id="canonLen">—</span></div><pre class="mono bytes" id="canonBytes"></pre></div>
+  </section>
+
+  <!-- RECORD -->
+  <section class="view" id="view-record">
+    <div class="grid stats" id="statGrid"></div>
+    <div class="card">
+      <div class="cardhead"><h2>Twelve months of the same rules</h2><span class="pill" id="btWindow">—</span></div>
+      <svg class="chart" id="chart" viewBox="0 0 900 320" preserveAspectRatio="none"></svg>
+      <div class="legend"><span class="lg"><i class="sw p"></i>Mandate</span><span class="lg"><i class="sw b"></i>SPY</span><span class="small muted" id="btNote"></span></div>
+    </div>
+  </section>
+
+  <!-- MANDATE -->
+  <section class="view" id="view-mandate">
+    <div class="grid two">
+      <div class="card">
+        <div class="cardhead"><h2>The mandate</h2><span class="pill">enforced on chain</span></div>
+        <table class="tbl">
+          <tbody>
+            <tr><td>Assets allowed</td><td class="r mono" id="mLimitsAssets">—</td></tr>
+            <tr><td>Max weight per name</td><td class="r mono">30.0%</td></tr>
+            <tr><td>Cash floor</td><td class="r mono">10.0%</td></tr>
+            <tr><td>Daily turnover cap</td><td class="r mono">25.0% of NAV</td></tr>
+            <tr><td>Price staleness limit</td><td class="r mono">24h</td></tr>
+            <tr><td>Single-quote deviation band</td><td class="r mono">10%</td></tr>
+          </tbody>
+        </table>
+        <div class="hint">A rebalance that breaks any line reverts. The agent cannot withdraw, approve, or change its own limits.</div>
+      </div>
+      <div class="card">
+        <div class="cardhead"><h2>Deployment</h2></div>
+        <div class="kv mono small" id="contractKv"></div>
+        <div class="hint">Demo runs against a fork of Base mainnet at block <span class="mono" id="forkBlock">—</span>; the same contracts deploy unchanged to Base Sepolia.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Mandate · Stocks Maxxing Season entry · Base</span>
+  <span class="mono small muted" id="footNote"></span>
+</footer>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
